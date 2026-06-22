@@ -510,24 +510,72 @@
     </div>
   </section>
 
-  <!-- ⑨ CTA -->
+  <!-- ⑨ CTA / お問い合わせフォーム -->
   <section class="cta section" id="contact">
     <div class="cta__bg">
       <div class="cta__circle cta__circle--1"></div>
       <div class="cta__circle cta__circle--2"></div>
     </div>
     <div class="container">
-      <div class="cta__inner">
-        <h2 class="cta__title">まずは無料相談から</h2>
-        <p class="cta__desc">
-          ホームページが必要かどうかも含めて<br>
-          お気軽にご相談ください。
-        </p>
-        <p class="cta__note">無理な営業はいたしません。</p>
-        <a href="mailto:contact@example.com" class="btn btn--xl btn--white btn--pulse">
-          無料相談する
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+      <div class="cta__layout">
+        <div class="cta__inner">
+          <h2 class="cta__title">まずは無料相談から</h2>
+          <p class="cta__desc">
+            ホームページが必要かどうかも含めて<br>
+            お気軽にご相談ください。
+          </p>
+          <p class="cta__note">無理な営業はいたしません。</p>
+          <ul class="cta__points">
+            <li>24時間以内にご返信</li>
+            <li>相談は完全無料</li>
+            <li>オンライン対応OK</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="contact-form__field">
+            <label for="name">お名前 <span class="contact-form__required">必須</span></label>
+            <input type="text" id="name" name="name" placeholder="山田 太郎" required autocomplete="name">
+          </div>
+
+          <div class="contact-form__field">
+            <label for="email">メールアドレス <span class="contact-form__required">必須</span></label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" required autocomplete="email">
+          </div>
+
+          <div class="contact-form__field">
+            <label for="cafeName">カフェ名</label>
+            <input type="text" id="cafeName" name="cafeName" placeholder="カフェ○○" autocomplete="organization">
+          </div>
+
+          <div class="contact-form__field">
+            <label for="plan">ご希望プラン</label>
+            <select id="plan" name="plan">
+              <option value="">選択してください</option>
+              <option value="ライトプラン">ライトプラン（50,000円〜）</option>
+              <option value="スタンダードプラン">スタンダードプラン（80,000円〜）</option>
+              <option value="未定">まだ決めていない</option>
+            </select>
+          </div>
+
+          <div class="contact-form__field">
+            <label for="message">ご相談内容 <span class="contact-form__required">必須</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="お店の状況やご質問をお聞かせください" required></textarea>
+          </div>
+
+          <p class="contact-form__error" id="formError" hidden></p>
+
+          <button type="submit" class="btn btn--xl btn--white btn--block contact-form__submit" id="formSubmit">
+            無料相談する
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <div class="contact-form__success" id="formSuccess" hidden>
+          <div class="contact-form__success-icon">✓</div>
+          <h3>お問い合わせを受け付けました</h3>
+          <p>内容を確認のうえ、24時間以内にご連絡いたします。</p>
+        </div>
       </div>
     </div>
   </section>

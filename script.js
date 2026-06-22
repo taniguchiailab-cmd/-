@@ -98,4 +98,97 @@
       }
     });
   });
+
+  // Contact form → Google Apps Script
+  const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyuXlX0wjNbDzq3v4nuLdwpZaMz60aZe6HBCLxucn14VwzZrMLdllnCbvRJBF1zF7KmSg/exec';
+
+  const contactForm = document.getElementById('contactForm');
+  const formSubmit = document.getElementById('formSubmit');
+  const formError = document.getElementById('formError');
+  const formSuccess = document.getElementById('formSuccess');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      formError.hidden = true;
+      formError.textContent = '';
+      contactForm.querySelectorAll('.is-invalid').forEach(function (el) {
+        el.classList.remove('is-invalid');
+      });
+
+      const formData = {
+        name: contactForm.name.value.trim(),
+        email: contactForm.email.value.trim(),
+        cafeName: contactForm.cafeName.value.trim(),
+        plan: contactForm.plan.value,
+        message: contactForm.message.value.trim()
+      };
+
+      if (!formData.name) {
+        showFormError('お名前を入力してください。', contactForm.name);
+        return;
+      }
+      if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+        showFormError('有効なメールアドレスを入力してください。', contactForm.email);
+        return;
+      }
+      if (!formData.message) {
+        showFormError('ご相談内容を入力してください。', contactForm.message);
+        return;
+      }
+
+      if (GAS_ENDPOINT === 'YOUR_GAS_WEB_APP_URL_HERE') {
+        showFormError('GASのWebアプリURLが未設定です。script.js の GAS_ENDPOINT を設定してください。');
+        return;
+      }
+
+      formSubmit.disabled = true;
+      formSubmit.textContent = '送信中...';
+
+      try {
+        const params = new URLSearchParams();
+        Object.keys(formData).forEach(function (key) {
+          params.append(key, formData[key]);
+        });
+
+        const response = await fetch(GAS_ENDPOINT, {
+          method: 'POST',
+          mode: 'cors',
+          body: params
+        });
+
+        const text = await response.text();
+        let result;
+
+        try {
+          result = JSON.parse(text);
+        } catch (parseErr) {
+          console.error('GAS response:', text);
+          throw new Error('サーバーからの応答が不正です。GASの再デプロイを確認してください。');
+        }
+
+        if (result.status === 'success' && result.row) {
+          contactForm.hidden = true;
+          formSuccess.hidden = false;
+        } else {
+          throw new Error(result.message || '送信に失敗しました。');
+        }
+      } catch (err) {
+        console.error('Form submit error:', err);
+        showFormError(err.message || '送信に失敗しました。時間をおいて再度お試しください。');
+        formSubmit.disabled = false;
+        formSubmit.innerHTML = '無料相談する<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      }
+    });
+  }
+
+  function showFormError(message, field) {
+    formError.textContent = message;
+    formError.hidden = false;
+    if (field) {
+      field.classList.add('is-invalid');
+      field.focus();
+    }
+  }
 })();
